@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@font-face {
+    font-family: "irYekan";
+    src: url("./assets/fonts/iranyekanwebregular.woff2") format("woff2");
+    font-display: swap;
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "irYekan";
+    src: url("./assets/fonts/iranyekanwebmedium.woff") format("woff");
+    font-display: swap;
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "irYekan";
+    src: url("./assets/fonts/iranyekanwebbold.woff2") format("woff2");
+    font-display: swap;
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "irNumYekan";
+    src: url("./assets/fonts/IRANYekanXFaNum-Regular.woff2") format("woff2");
+    font-display: swap;
+    
+
+}
+
+:root{
+    --primary: #ef4056;
+
+}
+
+@theme {
+    --font-irYekan : "irYekan" , sans-serif;
+    --font-irNumYekan : "irNumYekan";
+}
+
+@layer base {
+    *{
+        @apply box-border m-0 p-0  ;
+    }
+    body{
+        @apply font-irYekan ;
+    }
+    
+    ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+    }
+    
+    ::-webkit-scrollbar-track {
+        background: transparent;
+        border-radius: 55px;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        background: #b0b0b0;
+    }
+
+    ::-webkit-scrollbar-button {
+        display: none;
+    }
+}
