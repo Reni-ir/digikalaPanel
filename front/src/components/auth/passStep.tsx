@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { useRef, type Dispatch, type SetStateAction } from "react";
-import { authenticate } from "../../api/auth.api";
+import { Login } from "../../api/auth.api";
 import { ChevronRight } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
 
@@ -13,12 +13,10 @@ export default function PassStep({
 }) {
   const passRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
+
+
   const authMutation = useMutation({
-    mutationFn: () => {
-      const pass = passRef.current?.value as string;
-      const data = authenticate(num, pass);
-      return data;
-    },
+    mutationFn: ( pass: string) => Login(num , pass) ,
     onSuccess: (data) => {
         if(data.success) navigate({to : "/profile"});
     },
@@ -49,9 +47,9 @@ export default function PassStep({
           />
 
           <button
-            onClick={() => authMutation.mutate()}
+            onClick={() => authMutation.mutate( passRef.current?.value as string)}
             disabled={authMutation.isPending}
-            className="cursor-pointer flex items-center justify-center bg-(--primary) w-full  py-3 rounded-lg text-white text-sm font-bold mt-4 "
+            className="cursor-pointer disabled:opacity-50 flex items-center justify-center bg-(--primary) w-full  py-3 rounded-lg text-white text-sm font-bold mt-4 "
           >
             {" "}
             تایید

@@ -1,31 +1,26 @@
-import { createFileRoute } from '@tanstack/react-router'
-import logo from "../assets/logo.svg"
-import { useRef, useState } from 'react';
-import { useMutation } from '@tanstack/react-query';
-import {  CheckPhoneNumber } from '../api/auth.api';
-import PassStep from '../components/auth/passStep';
-export const Route = createFileRoute('/')({
+import { createFileRoute } from "@tanstack/react-router";
+import logo from "../assets/logo.svg";
+import { useRef, useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { CheckPhoneNumber } from "../api/auth.api";
+import PassStep from "../components/auth/passStep";
+export const Route = createFileRoute("/")({
   component: RouteComponent,
-})
+});
 
 function RouteComponent() {
-  const numRef = useRef<HTMLInputElement>(null);
-  const num = numRef.current?.value as string ?? "";
-  
+  const numRef = useRef<HTMLInputElement>(null)
   const [step, setStep] = useState(1);
 
   const checkNumberMutation = useMutation({
-    mutationFn : () => {
-      const data = CheckPhoneNumber(num);
-      return data;
+    mutationFn: (number : string) => CheckPhoneNumber(number),
+    onSuccess: (data) => {
+      console.log(data);
+      if (data.success) {
+        setStep(2);
+      }
     },
-    onSuccess : (data) => {
-       if (data.success) {
-         setStep(2);
-       }
-    }
-  })
-
+  });
 
   return (
     <div className="min-w-dvw min-h-dvh  flex items-center justify-center ">
@@ -53,15 +48,16 @@ function RouteComponent() {
 
             <div className="flex flex-col gap-2">
               <input
-                ref={numRef}
+              ref={numRef}
                 type="text"
-                name='number'
+                name="number"
                 placeholder="شماره موبایل یا پست الکترونیک"
                 className="py-3 px-2 border border-stone-300 text-xs focus:outline-0 w-full rounded-lg "
               />
               <button
-                onClick={() => checkNumberMutation.mutate()}
-                className="flex items-center justify-center bg-(--primary) w-full  py-3 rounded-lg text-white text-sm font-bold "
+              disabled = {checkNumberMutation.isPending}
+                onClick={() => checkNumberMutation.mutate(numRef.current?.value ?? '')}
+                className="flex items-center disabled:opacity-50 justify-center bg-(--primary) w-full  py-3 rounded-lg text-white text-sm font-bold "
               >
                 {" "}
                 ورود به دیجی کالا{" "}
@@ -76,10 +72,8 @@ function RouteComponent() {
           </div>
         )}
         {/* step_two */}
-        {step === 2 && <PassStep setStep={setStep} num={num} />}
+        {step === 2 && <PassStep setStep={setStep} num={numRef.current?.value as string} />}
       </div>
     </div>
   );
 }
-
-
