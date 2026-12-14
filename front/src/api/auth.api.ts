@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios, { AxiosError } from "axios";
 import { BASE_URL } from "./client"
 
 const AUTH_URL = `${BASE_URL}/api/auth/Authenticate.php?action=`;
@@ -16,4 +16,15 @@ const res = await axios.post(
   { withCredentials: true },
 );
 return res.data;
+}
+
+export const checkAuthStatus = async() => {
+
+
+  const res = await axios.get(`${AUTH_URL}checkauth`, {
+    withCredentials: true,
+  });
+return res.data;
+
+
 }

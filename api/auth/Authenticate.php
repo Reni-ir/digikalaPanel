@@ -14,8 +14,8 @@ switch($action){
         login($pdo,$data);
         break;
 
-    case ('islogin'):
-        isLogin();
+    case ('checkauth'):
+        checkAuth();
         break;
 
     default:
@@ -79,10 +79,10 @@ function login ($pdo , $data) {
 
 }
 
-function isLogin () {
+function checkAuth () {
     session_start();
 
-    if(!isset($_SESSION['user_phone'])) {
+    if(!isset($_SESSION['user_id'])) {
         http_response_code(401);
 
         echo json_encode([

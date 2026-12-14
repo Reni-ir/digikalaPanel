@@ -1,10 +1,22 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute, Link, redirect } from '@tanstack/react-router'
 import { Heading } from '../../components/ui/heading';
 import Processing from "../../assets/status-processing.svg"
 import returned from "../../assets/status-returned.svg"
 import delivered from "../../assets/status-delivered.svg"
+import { checkAuthStatus } from '../../api/auth.api';
 export const Route = createFileRoute('/profile/')({
   component: RouteComponent,
+  beforeLoad : async() => {
+    try {
+      await checkAuthStatus();
+
+    }catch (error) {
+      console.log(error);
+      throw redirect({to : "/"});
+
+    }
+
+  }
 })
 const ORDER_STATUS_ITEMS = [
   {

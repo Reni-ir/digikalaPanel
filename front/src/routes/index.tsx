@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import logo from "../assets/logo.svg";
 import { useRef, useState } from "react";
-import { useMutation } from "@tanstack/react-query";
-import { CheckPhoneNumber } from "../api/auth.api";
 import PassStep from "../components/auth/passStep";
+import { useAuth } from "../hooks/useAuth";
 export const Route = createFileRoute("/")({
   component: RouteComponent,
 });
@@ -11,16 +10,13 @@ export const Route = createFileRoute("/")({
 function RouteComponent() {
   const numRef = useRef<HTMLInputElement>(null)
   const [step, setStep] = useState(1);
+  const {checkNumberMutation} = useAuth();
 
-  const checkNumberMutation = useMutation({
-    mutationFn: (number : string) => CheckPhoneNumber(number),
-    onSuccess: (data) => {
-      console.log(data);
-      if (data.success) {
-        setStep(2);
-      }
-    },
-  });
+  
+
+
+
+
 
   return (
     <div className="min-w-dvw min-h-dvh  flex items-center justify-center ">
@@ -56,7 +52,9 @@ function RouteComponent() {
               />
               <button
               disabled = {checkNumberMutation.isPending}
-                onClick={() => checkNumberMutation.mutate(numRef.current?.value ?? '')}
+                onClick={() => checkNumberMutation.mutate(numRef.current?.value ?? '' , {
+                  onSuccess : (data) => data.success && setStep(step+1) 
+                })}
                 className="flex items-center disabled:opacity-50 justify-center bg-(--primary) w-full  py-3 rounded-lg text-white text-sm font-bold "
               >
                 {" "}

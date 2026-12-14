@@ -1,8 +1,6 @@
-import { useMutation } from "@tanstack/react-query";
 import { useRef, type Dispatch, type SetStateAction } from "react";
-import { Login } from "../../api/auth.api";
 import { ChevronRight } from "lucide-react";
-import { useNavigate } from "@tanstack/react-router";
+import { useAuth } from "../../hooks/useAuth";
 
 export default function PassStep({
   setStep,
@@ -12,15 +10,10 @@ export default function PassStep({
   num: string;
 }) {
   const passRef = useRef<HTMLInputElement>(null);
-  const navigate = useNavigate();
+  const {LoginMutation} = useAuth();
+  
 
 
-  const authMutation = useMutation({
-    mutationFn: ( pass: string) => Login(num , pass) ,
-    onSuccess: (data) => {
-        if(data.success) navigate({to : "/profile"});
-    },
-  });
   return (
     <>
       <a
@@ -47,8 +40,10 @@ export default function PassStep({
           />
 
           <button
-            onClick={() => authMutation.mutate( passRef.current?.value as string)}
-            disabled={authMutation.isPending}
+            onClick={() =>
+              LoginMutation.mutate({number : num , password :passRef.current?.value as string})
+            }
+            disabled={LoginMutation.isPending}
             className="cursor-pointer disabled:opacity-50 flex items-center justify-center bg-(--primary) w-full  py-3 rounded-lg text-white text-sm font-bold mt-4 "
           >
             {" "}
