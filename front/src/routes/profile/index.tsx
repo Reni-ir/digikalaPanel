@@ -4,6 +4,8 @@ import Processing from "../../assets/status-processing.svg"
 import returned from "../../assets/status-returned.svg"
 import delivered from "../../assets/status-delivered.svg"
 import { checkAuthStatus } from '../../api/auth.api';
+import { useUser } from '../../hooks/useUser';
+import { useOrder } from '../../hooks/useOrders';
 export const Route = createFileRoute('/profile/')({
   component: RouteComponent,
   beforeLoad : async() => {
@@ -39,7 +41,18 @@ const ORDER_STATUS_ITEMS = [
   },
 ] as const;
 
+
+
+
+
 function RouteComponent() {
+const {profile} = useUser();
+
+const {summery} = useOrder();
+
+console.log(summery.data);
+
+
   return (
     <>
       <div className="userOrders w-full border border-stone-300 rounded-lg p-4 flex flex-col gap-y-8 ">
@@ -51,7 +64,7 @@ function RouteComponent() {
         <div className='grid grid-cols-3 grid-rows-1 divide-x divide-stone-300'>
           {ORDER_STATUS_ITEMS.map((status)=> {
             return (
-              <Link to ={status.href} className="flex items-center justify-center gap-2">
+              <Link key={status.id} to ={status.href} className="flex items-center justify-center gap-2">
                 <div className="flex items-center justify-center">
                   <img src={status.image} width={50} height={50} />
                 </div>

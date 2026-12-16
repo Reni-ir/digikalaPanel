@@ -27,15 +27,15 @@ switch($action){
 }
 
 function getPhone ($pdo , $data) {
-    $number = $data['number'] ?? "";
+    $value = $data['number'] ?? "";
 
     $stmt = $pdo->prepare(
         "SELECT * FROM users WHERE phone = :phone OR email = :email  LIMIT 1"
     );
 
     $stmt->execute([
-        "phone" => $number ,
-        "email" => $number
+        "phone" => $value ,
+        "email" => $value
     ]);
 
     $user = $stmt->fetch();
@@ -92,6 +92,7 @@ function checkAuth () {
         return;
 
     }
+
     echo json_encode([
         "success" => true
     ]);

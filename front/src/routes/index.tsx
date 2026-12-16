@@ -1,10 +1,19 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import logo from "../assets/logo.svg";
 import { useRef, useState } from "react";
 import PassStep from "../components/auth/passStep";
 import { useAuth } from "../hooks/useAuth";
+import { checkAuthStatus } from "../api/auth.api";
 export const Route = createFileRoute("/")({
   component: RouteComponent,
+  beforeLoad : async() => {
+    try {
+      const res = await checkAuthStatus();
+      if (res.success)  return redirect({ to: "/profile" });
+    }catch{
+      console.log("welcome to digikala login")
+    }
+  }
 });
 
 function RouteComponent() {

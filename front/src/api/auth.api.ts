@@ -1,7 +1,7 @@
 import axios, { AxiosError } from "axios";
 import { BASE_URL } from "./client"
 
-const AUTH_URL = `${BASE_URL}/api/auth/Authenticate.php?action=`;
+const AUTH_URL = `${BASE_URL}api/auth/Authenticate.php?action=`;
 
 
 export const CheckPhoneNumber = async(number : string) => {
